@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kerala Career Compass</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8fb;
+      color: #222;
+    }
+    header {
+      background: #006d77;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #118ab2;
+      color: white;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #0f6f8e;
+    }
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      background: #e8f4fa;
+      padding: 10px;
+      border-radius: 8px;
+      display: none;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      background: #006d77;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <header>Kerala Career Compass – AI‑Powered Career Guidance</header>
+
+  <div class="container">
+    <div class="card">
+      <h2>About the Project</h2>
+      <p>
+        Kerala Career Compass is an AI‑powered guidance platform designed to help students in Kerala discover the best career paths based on skills, interests, and opportunities in the state.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>AI Career Suggestion Tool</h2>
+      <p>Enter your interests, strengths, or subjects you like. Our mini‑AI will suggest a suitable career path.</p>
+      <textarea id="inputText" rows="4" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; font-size:16px;"></textarea>
+      <br /><br />
+      <button onclick="getCareerSuggestion()">Get Career Suggestion</button>
+
+      <div id="result"></div>
+    </div>
+
+    <div class="card">
+      <h2>Popular Kerala Career Opportunities</h2>
+      <ul>
+        <li>IT & Software Development</li>
+        <li>Tourism & Hospitality</li>
+        <li>Healthcare & Nursing</li>
+        <li>Public Sector & Civil Services</li>
+        <li>Engineering & Technology</li>
+        <li>Media, Film & Animation</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>© 2025 Kerala Career Compass | AI‑Powered Guidance</footer>
+
+  <script>
+    function getCareerSuggestion() {
+      const text = document.getElementById("inputText").value.toLowerCase();
+      const result = document.getElementById("result");
+
+      let suggestion = "Please enter something about your interests.";
+
+      if (text.includes("math") || text.includes("physics") || text.includes("engineering")) {
+        suggestion = "You may be suited for Engineering, Data Science, or Technical Research careers.";
+      }
+      else if (text.includes("biology") || text.includes("health") || text.includes("medical")) {
+        suggestion = "Healthcare careers like Nursing, MBBS, Lab Technician, or Ayurveda studies may suit you.";
+      }
+      else if (text.includes("computer") || text.includes("coding") || text.includes("programming")) {
+        suggestion = "You may explore Software Engineering, Cybersecurity, AI/ML, or App Development.";
+      }
+      else if (text.includes("art") || text.includes("drawing") || text.includes("creative")) {
+        suggestion = "Creative fields like Animation, Graphic Design, or Media Studies could be great for you.";
+      }
+      else if (text.includes("business") || text.includes("commerce") || text.includes("finance")) {
+        suggestion = "Commerce fields like Banking, Accounting, and Business Management may fit you well.";
+      }
+      else if (text.trim() !== "") {
+        suggestion = "Based on your input, explore Kerala’s emerging sectors like Tourism, IT, or Entrepreneurship.";
+      }
+
+      result.style.display = "block";
+      result.innerText = suggestion;
+    }
+  </script>
+</body>
+</html>
